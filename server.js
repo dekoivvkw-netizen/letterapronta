@@ -38,7 +38,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const hits = new Map(); // ip -> timestamps
 let dayKey = new Date().toISOString().slice(0, 10), dayCount = 0;
 function clientIp(req) {
-  const xf = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  const cf = String(req.headers["cf-connecting-ip"] || req.headers["true-client-ip"] || "").trim();
+  const xf = cf || String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
   return (xf || req.socket.remoteAddress || "?").slice(0, 64);
 }
 function checkRate(ip) {
@@ -159,6 +160,7 @@ const server = http.createServer(async (req, res) => {
       if (origin && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) && origin !== SITE) return json(res, 403, { error: "Origine non consentita" });
       let o;
       try { o = validate(JSON.parse(await readBody(req))); } catch (e) { return json(res, e.status || 400, { error: e.message || "Richiesta non valida" }); }
+      if (process.env.DEBUG_IP) console.log("IPDBG", JSON.stringify({ xff: req.headers["x-forwarded-for"], tci: req.headers["true-client-ip"], cf: req.headers["cf-connecting-ip"], xr: req.headers["x-real-ip"], ra: req.socket.remoteAddress }));
       const limited = checkRate(clientIp(req));
       if (limited) return json(res, 429, { error: limited });
       try {
