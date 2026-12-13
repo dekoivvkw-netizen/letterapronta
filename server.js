@@ -160,7 +160,6 @@ const server = http.createServer(async (req, res) => {
       if (origin && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) && origin !== SITE) return json(res, 403, { error: "Origine non consentita" });
       let o;
       try { o = validate(JSON.parse(await readBody(req))); } catch (e) { return json(res, e.status || 400, { error: e.message || "Richiesta non valida" }); }
-      if (process.env.DEBUG_IP) console.log("IPDBG", JSON.stringify({ xff: req.headers["x-forwarded-for"], tci: req.headers["true-client-ip"], cf: req.headers["cf-connecting-ip"], xr: req.headers["x-real-ip"], ra: req.socket.remoteAddress }));
       const limited = checkRate(clientIp(req));
       if (limited) return json(res, 429, { error: limited });
       try {
