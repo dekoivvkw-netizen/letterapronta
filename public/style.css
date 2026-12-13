@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fb;color:#0f172a;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:#1d4ed8;text-decoration:none;font-size:1.1rem}
+.badge{font-size:.75rem;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:999px;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:16px}
+.hero h1{font-size:1.6rem;line-height:1.2;margin:8px 0}.sub{color:#334155;margin:0 0 10px}
+.pills{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.pills li{background:#e0e7ff;color:#1e3a8a;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;font-weight:600;margin:0 0 14px;font-size:.95rem}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:inherit}
+textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:#3b82f6}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;color:#1d4ed8;padding:6px 0}details label{margin-top:10px}
+.req{color:#dc2626}.muted{color:#64748b;font-weight:400}.small{font-size:.85rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;background:#1d4ed8;color:#fff;cursor:pointer;width:100%}
+.btn:disabled{opacity:.6}.btn.ghost{background:#eef2ff;color:#1d4ed8}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.actions .btn{padding:12px}
+.err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px;border-radius:10px;margin:12px 0 0}
+#lettera{font-family:Georgia,"Times New Roman",serif;font-size:.95rem;line-height:1.55;min-height:320px}
+.pro{border:2px solid #1d4ed8}.soon{font-size:.7rem;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:999px;vertical-align:middle}.price{font-weight:700;color:#1d4ed8}
+h2{font-size:1.15rem;margin:0 0 8px}.faq p{margin:4px 0 8px;color:#334155}
+.grid{display:grid;grid-template-columns:1fr;gap:6px}.grid a{color:#1d4ed8;text-decoration:none;padding:8px 10px;border-radius:8px;background:#f8fafc}
+footer{max-width:720px;margin:0 auto;padding:16px 16px 40px;color:#64748b;font-size:.8rem}
+.spin{width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:2rem}}
+@media print{.top,form,.pro,.faq,.links,footer,.actions,#out h2,#out p{display:none!important}body,main,.card{background:#fff;border:0;box-shadow:none;padding:0;margin:0}#lettera{display:none}#printable{display:block!important;white-space:pre-wrap;font-family:Georgia,serif;font-size:12pt}}
+#printable{display:none}

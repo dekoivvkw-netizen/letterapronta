@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><a href="/" class="brand"><img src="/favicon.svg" alt="" width="28" height="28"> LetteraPronta</a><span class="badge">Gratis · senza registrazione</span></header>
+<main>
+<section class="hero">
+<h1>{{H1}}</h1>
+<p class="sub">{{SUB}}</p>
+<ul class="pills"><li>✓ Pronta in 30 secondi</li><li>✓ Per PEC o raccomandata</li><li>✓ Nessun dato salvato</li></ul>
+</section>
+
+<form id="f" class="card" novalidate>
+<label>Che lettera ti serve?
+<select name="tipo" id="tipo">{{OPTIONS}}</select></label>
+<label>A chi scrivi? <span class="req">*</span>
+<input name="destinatario" maxlength="120" placeholder="Es. Palestra FitLife S.r.l." required></label>
+<label>Descrivi la situazione <span class="req">*</span>
+<textarea name="dettagli" id="dettagli" maxlength="1500" rows="5" placeholder="{{HINT}}" required></textarea>
+<small class="muted"><span id="cnt">0</span>/1500 · più dettagli metti (date, numeri di contratto, importi), migliore sarà la lettera</small></label>
+<details><summary>I tuoi dati e come la invii (facoltativo)</summary>
+<label>Nome e cognome<input name="nome" maxlength="80" placeholder="Lascia vuoto per avere un segnaposto"></label>
+<label>Il tuo indirizzo<input name="indirizzo" maxlength="160" placeholder="Via, CAP, Città"></label>
+<label>Indirizzo del destinatario<input name="indirizzoDest" maxlength="160" placeholder="Via, CAP, Città o indirizzo PEC"></label>
+<label>Come la invierai?
+<select name="canale"><option value="pec">PEC</option><option value="raccomandata">Raccomandata A/R</option><option value="email">Email normale</option></select></label>
+</details>
+<button type="submit" id="go" class="btn">✍️ Scrivi la mia lettera</button>
+<p id="err" class="err" role="alert" hidden></p>
+</form>
+
+<section id="out" class="card" hidden>
+<h2>La tua lettera è pronta</h2>
+<p class="muted">Controlla il testo, completa le parti tra [parentesi quadre] e inviala.</p>
+<textarea id="lettera" rows="18" aria-label="Testo della lettera"></textarea>
+<div class="actions">
+<button type="button" id="copy" class="btn">📋 Copia</button>
+<button type="button" id="dl" class="btn ghost">⬇️ Scarica .txt</button>
+<button type="button" id="print" class="btn ghost">🖨️ Stampa / PDF</button>
+<button type="button" id="share" class="btn ghost">📤 Condividi</button>
+</div>
+<p class="muted small">Consiglio: per disdette e reclami importanti usa la PEC o la raccomandata A/R e conserva la ricevuta.</p>
+</section>
+
+<section class="card pro">
+<h2>LetteraPronta Pro <span class="soon">presto disponibile</span></h2>
+<ul><li>Lettere illimitate</li><li>PDF impaginato con intestazione, pronto da firmare</li><li>Archivio delle tue lettere e promemoria delle scadenze di risposta</li><li>Invio PEC direttamente dal sito</li></ul>
+<p class="price">4,90 € al mese · oppure 2,90 € a lettera</p>
+</section>
+
+<section class="card faq">
+<h2>Domande frequenti</h2>
+<details><summary>È davvero gratis?</summary><p>Sì: puoi scrivere fino a 15 lettere al giorno gratis, senza registrarti.</p></details>
+<details><summary>Salvate i miei dati?</summary><p>No. Il testo viene usato solo per generare la lettera e non viene salvato sui nostri server. Evita comunque di inserire dati sensibili come documenti d'identità o dati sanitari.</p></details>
+<details><summary>La lettera ha valore legale?</summary><p>Una lettera inviata via PEC o raccomandata A/R è una comunicazione formale con prova di invio. LetteraPronta però non è uno studio legale e non fornisce consulenza: per casi complessi rivolgiti a un avvocato o a un'associazione di consumatori.</p></details>
+<details><summary>Come la invio via PEC?</summary><p>Copia il testo nel corpo della PEC (o allegalo come PDF firmato) e invialo all'indirizzo PEC dell'azienda, che trovi sul loro sito o su INI-PEC.</p></details>
+</section>
+
+<nav class="card links"><h2>Modelli di lettera</h2><div class="grid">{{LINKS}}</div></nav>
+</main>
+<footer><p>LetteraPronta · strumento gratuito di scrittura assistita. Le lettere sono generate con intelligenza artificiale: verifica sempre il contenuto prima di inviarlo. Non costituisce consulenza legale.</p></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
